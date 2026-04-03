@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Rahul/AppData/Local/Android/Sdk/platforms//**)",
+      "Read(//c/Users/Rahul/AppData/Local/Android/Sdk/build-tools//**)",
+      "Bash(\"/c/Program Files/Android/Android Studio/jbr/bin/java\" --version)"
+    ]
+  }
+}
