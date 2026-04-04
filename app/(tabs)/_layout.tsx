@@ -5,16 +5,19 @@ import clsx from "clsx";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, components } from "@/constants/theme";
+
 const tabBar = components.tabBar;
+
+const TabIcon = ({ focused, icon }: TabIconProps) => (
+  <View className="tabs-icon">
+    <View className={clsx("tabs-pill", focused && "tabs-active")}>
+      <Image source={icon} className="tabs-glyph" resizeMode="contain" />
+    </View>
+  </View>
+);
+
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const TabIcon = ({ focused, icon }: TabIconProps) => (
-    <View className="tabs-icon">
-      <View className={clsx("tabs-pill", focused && "tabs-active")}>
-        <Image source={icon} className="tabs-glyph" resizeMode="contain" />
-      </View>
-    </View>
-  );
   return (
     <Tabs
       screenOptions={{
@@ -31,7 +34,7 @@ export default function TabsLayout() {
           elevation: 0,
         },
         tabBarItemStyle: {
-          paddingVertical: tabBar.height / 2 - tabBar.iconFrame / 1.6,
+          paddingVertical: tabBar.itemPaddingVertical,
         },
         tabBarIconStyle: {
           width: tabBar.iconFrame,
