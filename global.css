@@ -3,8 +3,6 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 
-@import "nativewind/theme";
-
 @theme {
   --color-background: #fff9e3;
   --color-foreground: #081126;
