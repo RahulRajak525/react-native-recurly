@@ -4,10 +4,7 @@ import { FlatList, Image, Pressable, Text, View } from "react-native";
 import { styled } from "nativewind";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 import images from "@/constants/images";
-import {
-  HOME_BALANCE,
-  UPCOMING_SUBSCRIPTIONS,
-} from "@/constants/data";
+import { HOME_BALANCE, UPCOMING_SUBSCRIPTIONS } from "@/constants/data";
 import { useSubscriptions } from "@/context/SubscriptionsContext";
 import { useUser } from "@clerk/expo";
 import { icons } from "@/constants/icons";
@@ -34,8 +31,6 @@ export default function App() {
     user?.fullName ||
     user?.emailAddresses?.[0]?.emailAddress?.split("@")[0] ||
     "there";
-
-  console.log(user, "rkkk");
 
   const handleAddSubscription = (subscription: Subscription) => {
     addSubscription(subscription);
